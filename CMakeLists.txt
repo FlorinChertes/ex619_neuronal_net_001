@@ -66,8 +66,10 @@ elseif (CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
 	# using Visual Studio C++
 	add_executable(ex619_neuronal_net_ex
 		main/main_01_msvc.cpp	
-		
+
+		test/inc/log_network_parameters.h
 		test/inc/test_neuronal_net.h
+		test/src/log_network_parameters.cpp
 		test/src/test_neuronal_net.cpp
 	)
 endif()

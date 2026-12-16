@@ -85,3 +85,31 @@ np.random.randn(...) füllt diese Matrizen und Vektoren mit Zufallszahlen aus ei
 //------------------------------------------------------------------------------
 	
 I want to put in a new project a directory with, a cmake project already existing on my hard disk. I want to create in GitHub an empty project, clone it to my hard disk, put the existing work in it and push all my existing work to GitHub. Please make for me a step by step work-plan to this end.	
+
+
+Create an empty GitHub repository. On GitHub, select New repository, choose a name and visibility, and leave the README, .gitignore, and license unchecked. Copy its HTTPS or SSH URL.
+
+Clone it to your computer. In a terminal, choose the directory where you want the new project
+
+cd /path/to/parent-directory
+git clone <repository-url>
+cd <repository-name>
+
+git status
+git add .
+git diff --cached --stat
+git diff --cached --name-only
+
+git commit -m "Import existing CMake project"
+git branch -M main
+git push -u origin main
+
+
+//---
+In der Funktion[1] werden die Matrizen für biases und weights erstellt. Bitte erstelle eine LOG Datei die zur Laufzeit im Unterverzeichnis logs anlegt eine LOG Datei und da werden die Inhalte von biases und weights leserlich protokolliert.
+
+[1] Network::Network(const std::vector<std::size_t>& sizes)
+
+In der Datei test_neuronal_net.cpp zwischen die Zeilen 202 und 263 Du hast die logging eingefügt. Das ist sehr gut. Bitte auslagere diese Funktionalität in einer separaten Funktion der Constructor bleibt wie klein und klar als möglich.
+
+Bitte die Funktion log_network_parameters in einer anderen cpp Datei (Änderungen auch in CMakeList.txt Datei) und einer h Datei die der test_neuronal_net.cpp Datei per #include bekannt gemacht wird.

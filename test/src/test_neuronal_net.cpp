@@ -6,6 +6,7 @@
 #include <stdexcept>
 #include <vector>
 
+#include <log_network_parameters.h>
 #include <test_neuronal_net.h>
 
 namespace
@@ -180,22 +181,22 @@ Network::Network(const std::vector<std::size_t>& sizes)
     : num_layers(sizes.size())
     , sizes(sizes)
 {
-    if (sizes.size() < 2)
+    if (sizes.size() >= 2)
     {
-        return;
+        biases.reserve(sizes.size() - 1U);
+        weights.reserve(sizes.size() - 1U);
+
+        for (std::size_t layer_index = 1; layer_index < sizes.size(); ++layer_index)
+        {
+            const auto y = sizes[layer_index];
+            const auto x = sizes[layer_index - 1U];
+
+            biases.push_back(random_vector(y));
+            weights.push_back(random_matrix(y, x));
+        }
     }
 
-    biases.reserve(sizes.size() - 1U);
-    weights.reserve(sizes.size() - 1U);
-
-    for (std::size_t layer_index = 1; layer_index < sizes.size(); ++layer_index)
-    {
-        const auto y = sizes[layer_index];
-        const auto x = sizes[layer_index - 1U];
-
-        biases.push_back(random_vector(y));
-        weights.push_back(random_matrix(y, x));
-    }
+    log_network_parameters(*this);
 }
 
 Network::Vector Network::feedforward(Vector a) const
